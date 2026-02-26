@@ -1,0 +1,1 @@
+export default function VendorOrders() { return <div className="space-y-3"><div className="card">Order #OD1234 - Pending <button className="ml-2 rounded border px-2">Accept</button></div><div className="card">Order #OD1220 - Out for delivery</div></div>; }
