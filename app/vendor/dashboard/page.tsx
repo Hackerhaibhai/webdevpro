@@ -1,0 +1,1 @@
+export default function VendorDashboard() { return <div className="grid gap-3 md:grid-cols-3"><div className="card">Revenue: ₹45,230</div><div className="card">Orders: 129</div><div className="card">Top Product: Paneer Wrap</div></div>; }
