@@ -1,0 +1,1 @@
+export default function AdminDashboard() { return <div className="grid gap-3 md:grid-cols-4"><div className="card">Users: 450</div><div className="card">Vendors: 68</div><div className="card">Products: 1,204</div><div className="card">Orders: 5,490</div></div>; }
