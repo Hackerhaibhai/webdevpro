@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCartStore } from '@/store/cart-store';
+import { EmptyState } from '@/components/shared/empty-state';
 
 export default function CartPage() {
   const { cart, updateQty, remove } = useCartStore();
@@ -12,7 +13,9 @@ export default function CartPage() {
   }, {});
   const total = cart.reduce((a, i) => a + i.qty * i.price, 0);
 
-  if (!cart.length) return <div className="card">Your cart is empty.</div>;
+  if (!cart.length) {
+    return <EmptyState title="Your cart is empty" description="Add items from restaurants, kirana, or grocery stores to continue." />;
+  }
 
   return (
     <div className="space-y-4">
@@ -23,9 +26,9 @@ export default function CartPage() {
             <div key={item.productId} className="mb-2 flex items-center justify-between">
               <span>{item.name}</span>
               <div className="flex items-center gap-2">
-                <button onClick={() => updateQty(item.productId, item.qty - 1)}>-</button>
+                <button onClick={() => updateQty(item.productId, item.qty - 1)} className="rounded border px-2">-</button>
                 <span>{item.qty}</span>
-                <button onClick={() => updateQty(item.productId, item.qty + 1)}>+</button>
+                <button onClick={() => updateQty(item.productId, item.qty + 1)} className="rounded border px-2">+</button>
                 <button onClick={() => remove(item.productId)} className="text-red-500">Remove</button>
               </div>
             </div>

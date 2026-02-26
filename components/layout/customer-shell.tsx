@@ -1,8 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Home, Layers, ShoppingCart, ClipboardList, UserRound } from 'lucide-react';
+import { Home, Layers, ShoppingCart, ClipboardList, UserRound, MapPin } from 'lucide-react';
 import { useCartStore } from '@/store/cart-store';
+import { ThemeToggle } from '@/components/shared/theme-toggle';
 
 export function CustomerShell({ children }: { children: React.ReactNode }) {
   const count = useCartStore((s) => s.cart.reduce((acc, item) => acc + item.qty, 0));
@@ -11,7 +12,9 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
     <div className="mx-auto min-h-screen max-w-6xl pb-20">
       <header className="sticky top-0 z-20 flex items-center gap-3 bg-white/90 p-4 backdrop-blur dark:bg-slate-950/90">
         <div className="text-xl font-bold text-brand">ZappoCart</div>
+        <div className="hidden items-center gap-1 rounded-lg border px-2 py-1 text-xs md:flex"><MapPin size={14} /> Indiranagar</div>
         <input placeholder="Search products, stores..." className="flex-1 rounded-lg border px-3 py-2" />
+        <ThemeToggle />
         <Link href="/cart" className="rounded-lg border px-3 py-2">Cart ({count})</Link>
       </header>
       <main className="p-4">{children}</main>

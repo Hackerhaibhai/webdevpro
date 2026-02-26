@@ -31,3 +31,10 @@ Demo role switcher: `http://localhost:3000/login`
 - categories(id, name, icon)
 
 Set env vars from `.env.example` to connect real Supabase.
+
+
+## Database bootstrap
+Run the SQL in `supabase/schema.sql` in your Supabase SQL editor to create required tables.
+
+## Notes
+Legacy Vite-era files still exist in repository history, but active app code is under `app/`, `components/layout`, `components/customer`, `components/shared`, `lib`, and `store`.
